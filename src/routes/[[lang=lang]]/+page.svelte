@@ -6,9 +6,9 @@
 	import { featuredPlaylistId } from '#lib/videos.ts';
 
 	// Promo video: after 10 seconds the first playlist's player is added on top of the logo,
-	// fully transparent. Once YouTube has loaded it, it fades in (opacity 0 -> 1) while the logo
-	// fades out. Browsers only allow autoplay when muted, so it starts muted — visitors can
-	// unmute in the player.
+	// fully transparent. Once YouTube has loaded it, it fades in (opacity 0 -> 1); the logo always
+	// stays in place behind it. Browsers only allow autoplay when muted, so it starts muted —
+	// visitors can unmute in the player.
 	// An old-movie overlay with a faint countdown shows when the video will start: it stays
 	// hidden for the first 5 seconds, then slowly fades in over the logo and counts down from 10. Clicking it starts
 	// the video right away.
@@ -76,7 +76,7 @@
 
 <section>
 	<div class="mx-auto flex max-w-4xl flex-col items-center px-4 py-12 text-center sm:py-16">
-		<!-- Logo and promo video share one grid cell, so they cross-fade in the same spot. -->
+		<!-- Logo and promo video share one grid cell: the video fades in on top of the logo. -->
 		<div class="relative grid w-full max-w-3xl place-items-center">
 			<img
 				src={logo}
@@ -84,9 +84,7 @@
 				width="1024"
 				height="1024"
 				aria-hidden={promoVisible}
-				class="col-start-1 row-start-1 h-auto w-full max-w-md transition-opacity duration-[2000ms] ease-in-out motion-reduce:transition-none {promoVisible
-					? 'opacity-0'
-					: 'opacity-100'}"
+				class="col-start-1 row-start-1 h-auto w-full max-w-md"
 			/>
 
 			{#if countdownStarted}
@@ -102,7 +100,7 @@
 
 			{#if promoMounted}
 				<div
-					class="col-start-1 row-start-1 aspect-video w-full overflow-hidden rounded-xl border border-iris-line bg-iris-black transition-opacity duration-[2000ms] ease-in-out motion-reduce:transition-none {promoVisible
+					class="col-start-1 row-start-1 aspect-video w-full overflow-hidden rounded-xl border border-iris-line transition-opacity duration-[2000ms] ease-in-out motion-reduce:transition-none {promoVisible
 						? 'opacity-100'
 						: 'pointer-events-none opacity-0'}"
 				>
