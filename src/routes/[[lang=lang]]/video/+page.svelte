@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { currentLang } from '#lib/i18n.ts';
-	import { playlistUrl, videos } from '#lib/videos.ts';
+	import PlaylistPlayer from '#lib/PlaylistPlayer.svelte';
+	import VideoCarousel from '#lib/VideoCarousel.svelte';
+	import { featuredPlaylistId, playlistId, playlistUrl } from '#lib/videos.ts';
 
 	const lang = $derived(currentLang());
 	const t = $derived(
@@ -8,12 +10,22 @@
 			nl: {
 				description: 'Bekijk Īris, de tributeband van Līve, op het podium.',
 				intro: 'Zie en hoor wat je bij een show van Īris kunt verwachten.',
-				playlist: 'Bekijk de hele playlist op YouTube'
+				playlist: 'Bekijk de hele playlist op YouTube',
+				carousel: "Video's van Īris",
+				slider: {
+					browse: 'gebruik de pijltjestoetsen om te bladeren',
+					of: 'van',
+					previous: 'Vorige video',
+					next: 'Volgende video',
+					play: 'Afspelen'
+				}
 			},
 			en: {
 				description: 'Watch Īris, the tribute band to Līve, on stage.',
 				intro: 'See and hear what an Īris show is like.',
-				playlist: 'Watch the full playlist on YouTube'
+				playlist: 'Watch the full playlist on YouTube',
+				carousel: 'Īris videos',
+				slider: undefined
 			}
 		}[lang]
 	);
@@ -30,24 +42,11 @@
 
 	<p class="mt-8 text-lg text-iris-grey">{t.intro}</p>
 
-	<ul class="mt-10 grid gap-8 md:grid-cols-2">
-		{#each videos as video (video.id)}
-			<li class="overflow-hidden rounded-xl border border-iris-line bg-iris-surface">
-				<div class="aspect-video bg-iris-black">
-					<iframe
-						class="size-full"
-						src="https://www.youtube-nocookie.com/embed/{video.id}"
-						title={video.title}
-						loading="lazy"
-						allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-						referrerpolicy="strict-origin-when-cross-origin"
-						allowfullscreen
-					></iframe>
-				</div>
-				<p class="px-5 py-4 font-semibold text-iris-white">{video.title}</p>
-			</li>
-		{/each}
-	</ul>
+	<!-- Full screen width on phones (cancels the page padding), so the videos are as big as possible. -->
+	<div class="-mx-4 mt-8 grid gap-10 sm:mx-0 sm:mt-10 sm:gap-12">
+		<PlaylistPlayer playlistId={featuredPlaylistId} />
+		<VideoCarousel {playlistId} label={t.carousel} text={t.slider} />
+	</div>
 
 	<!-- External link to YouTube, not a route, so resolve() doesn't apply. -->
 	<!-- eslint-disable svelte/no-navigation-without-resolve -->
@@ -55,7 +54,7 @@
 		href={playlistUrl}
 		target="_blank"
 		rel="noopener noreferrer"
-		class="mt-10 inline-flex items-center gap-2 rounded-lg border border-iris-line px-5 py-3 text-sm font-semibold text-iris-white transition hover:border-iris-red"
+		class="mt-10 flex w-full items-center justify-center gap-2 rounded-lg sm:inline-flex sm:w-auto border border-iris-line px-5 py-3 text-sm font-semibold text-iris-white transition hover:border-iris-red"
 	>
 		{t.playlist}
 		<span class="text-iris-red" aria-hidden="true">→</span>

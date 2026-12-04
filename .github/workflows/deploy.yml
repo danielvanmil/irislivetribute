@@ -29,7 +29,7 @@ jobs:
 
       - run: npm ci
 
-      # The site is served from the root of the custom domain https://irislivetribute.nl,
+      # The site is served from the root of the custom domain https://www.irislivetribute.nl,
       # so no BASE_PATH is needed. (Without a custom domain it would be /<repo-name>.)
       - name: Build
         run: npm run build
