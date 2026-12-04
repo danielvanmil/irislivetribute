@@ -43,7 +43,7 @@
 	<p class="mt-8 text-lg text-iris-grey">{t.intro}</p>
 
 	<!-- Full screen width on phones (cancels the page padding), so the videos are as big as possible. -->
-	<div class="-mx-4 mt-8 grid gap-10 sm:mx-0 sm:mt-10 sm:gap-12">
+	<div class="-mx-4 mt-8 grid grid-cols-1 gap-10 sm:mx-0 sm:mt-10 sm:gap-12">
 		<PlaylistPlayer playlistId={featuredPlaylistId} />
 		<VideoCarousel {playlistId} label={t.carousel} text={t.slider} />
 	</div>
