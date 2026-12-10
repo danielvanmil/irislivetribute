@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { currentLang } from '#lib/i18n.ts';
 	import PlaylistPlayer from '#lib/PlaylistPlayer.svelte';
-	import VideoCarousel from '#lib/VideoCarousel.svelte';
-	import { featuredPlaylistId, playlistId, playlistUrl } from '#lib/videos.ts';
+	// import VideoCarousel from '#lib/VideoCarousel.svelte';
+	import { featuredPlaylistId /* , playlistId, playlistUrl */ } from '#lib/videos.ts';
 
 	const lang = $derived(currentLang());
 	const t = $derived(
@@ -45,11 +45,15 @@
 	<!-- Full screen width on phones (cancels the page padding), so the videos are as big as possible. -->
 	<div class="-mx-4 mt-8 grid grid-cols-1 gap-10 sm:mx-0 sm:mt-10 sm:gap-12">
 		<PlaylistPlayer playlistId={featuredPlaylistId} />
-		<VideoCarousel {playlistId} label={t.carousel} text={t.slider} />
+		<!-- Second playlist hidden for now; re-enable by uncommenting (and its imports above). -->
+		<!-- <VideoCarousel {playlistId} label={t.carousel} text={t.slider} /> -->
 	</div>
 
-	<!-- External link to YouTube, not a route, so resolve() doesn't apply. -->
-	<!-- eslint-disable svelte/no-navigation-without-resolve -->
+	<!-- "Watch the full playlist" button hidden along with the second playlist; re-enable by
+	     uncommenting (and playlistUrl in the imports above). -->
+	<!--
+	External link to YouTube, not a route, so resolve() doesn't apply.
+	eslint-disable svelte/no-navigation-without-resolve
 	<a
 		href={playlistUrl}
 		target="_blank"
@@ -59,5 +63,6 @@
 		{t.playlist}
 		<span class="text-iris-red" aria-hidden="true">→</span>
 	</a>
-	<!-- eslint-enable svelte/no-navigation-without-resolve -->
+	eslint-enable svelte/no-navigation-without-resolve
+	-->
 </div>
