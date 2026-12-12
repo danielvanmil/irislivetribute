@@ -4,6 +4,7 @@
 	import { members } from '#lib/members.ts';
 	import { bandPhotos } from '#lib/bandPhotos.ts';
 	import PhotoSlider from '#lib/PhotoSlider.svelte';
+	import bandPhoto from '#lib/assets/iris-bandfoto-1.jpg';
 
 	const lang = $derived(currentLang());
 
@@ -100,6 +101,17 @@
 <div class="mx-auto max-w-6xl px-4 pb-12 sm:pb-16">
 	<!-- scroll-mt keeps headings clear of the two sticky menus when jumping to a section. -->
 	<section id="biography" class="scroll-mt-36 pt-10 md:scroll-mt-40">
+		<img
+			src={bandPhoto}
+			alt={t.slider.alt}
+			width="1600"
+			height="1066"
+			class="h-auto w-full rounded-xl border border-iris-line"
+		/>
+		<p class="mt-8 mb-10 text-5xl font-bold tracking-widest text-iris-white uppercase sm:text-6xl">
+			Īris
+		</p>
+
 		<h2 class="text-xl font-bold tracking-wide text-iris-white uppercase">
 			{t.sections.biography}
 		</h2>

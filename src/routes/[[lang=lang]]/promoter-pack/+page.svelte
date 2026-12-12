@@ -7,7 +7,8 @@
 	// Files in static/promoter-pack/. Add a file there and list it here to offer it for download.
 	const files = [
 		{ id: 'logo', file: 'promoter-pack/iris-logo.jpg', type: 'JPG', size: '148 KB' },
-		{ id: 'photo', file: 'promoter-pack/iris-band-photo.png', type: 'PNG', size: '2.5 MB' },
+		{ id: 'photo1', file: 'promoter-pack/iris-band-photo-1.jpg', type: 'JPG', size: '372 KB' },
+		{ id: 'photo2', file: 'promoter-pack/iris-band-photo-2.jpg', type: 'JPG', size: '271 KB' },
 		{ id: 'stage', file: 'promoter-pack/iris-stage-plot.pdf', type: 'PDF', size: '218 KB' },
 		{ id: 'input', file: 'promoter-pack/iris-input-list.pdf', type: 'PDF', size: '5 KB' },
 		{ id: 'bio', file: 'promoter-pack/iris-biografie.docx', type: 'Word', size: '8 KB' }
@@ -29,7 +30,8 @@
 			ctaButton: 'Neem contact op',
 			files: {
 				logo: ['Logo', 'Īris-logo voor posters en socials, 1024 × 1024'],
-				photo: ['Bandfoto', 'Bandafbeelding voor posters en pers, 1024 × 1024'],
+				photo1: ['Bandfoto 1', 'Livefoto voor posters en pers, 1600 × 1066'],
+				photo2: ['Bandfoto 2', 'Livefoto voor posters en pers, 1600 × 1066'],
 				stage: ['Stageplot', 'Podiumindeling en backline-posities voor de crew'],
 				input: ['Inputlijst', 'Kanalenlijst voor de geluidstechnicus'],
 				bio: ['Biografie', 'Biografie van de band (Nederlands)']
@@ -50,7 +52,8 @@
 			ctaButton: 'Contact us',
 			files: {
 				logo: ['Logo', 'Īris logo for posters and socials, 1024 × 1024'],
-				photo: ['Band photo', 'Band image for posters and press, 1024 × 1024'],
+				photo1: ['Band photo 1', 'Live photo for posters and press, 1600 × 1066'],
+				photo2: ['Band photo 2', 'Live photo for posters and press, 1600 × 1066'],
 				stage: ['Stage plot', 'Stage layout and backline positions for the crew'],
 				input: ['Input list', 'Channel list for the sound engineer'],
 				bio: ['Biography', 'Band biography in Dutch']
